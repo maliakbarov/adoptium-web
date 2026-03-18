@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adoptium | Commercial Operator & Digital Accelerator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --fp-blue: #002b49; 
+            --fp-red: #e30613;  
+            --fp-white: #ffffff;
+            --fp-bg: #f4f7f9;   
+            --fp-text: #1a202c;
+            --fp-border: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--fp-white); 
+            color: var(--fp-text); 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.5; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .header {
+            background-color: var(--fp-white);
+            padding: 25px 60px;
+            border-bottom: 4px solid var(--fp-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--fp-blue);
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-decoration: none;
+            background: linear-gradient(180deg, var(--fp-blue) 30%, #4a5568 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container { 
+            max-width: 1100px; 
+            margin: 60px auto; 
+            padding: 0 40px; 
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .service-card {
+            background: var(--fp-white);
+            border: 1px solid var(--fp-border);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card h2 {
+            color: var(--fp-blue);
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            min-height: 54px;
+        }
+
+        .focus-tag {
+            display: inline-block;
+            color: var(--fp-red);
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .service-card ul {
+            padding-left: 0;
+            list-style: none;
+            margin-bottom: 0;
+        }
+
+        .service-card li {
+            margin-bottom: 15px;
+            font-size: 15px;
+            position: relative;
+            padding-left: 25px;
+            color: #4a5568;
+        }
+
+        .service-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--fp-red);
+            font-weight: bold;
+        }
+
+        .calc-wrapper { 
+            background: var(--fp-bg); 
+            padding: 60px; 
+            border-radius: 16px; 
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .calc-wrapper h2 { 
+            color: var(--fp-blue); 
+            text-align: center; 
+            margin: 0 0 10px 0; 
+            font-size: 32px; 
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .subtitle { 
+            text-align: center; 
+            color: #718096; 
+            margin-bottom: 40px; 
+            font-size: 16px; 
+        }
+
+        .toggle-container { 
+            display: flex; 
+            background: #e2e8f0; 
+            padding: 4px; 
+            border-radius: 8px;
+            margin-bottom: 35px;
+        }
+
+        .toggle-btn { 
+            flex: 1; 
+            padding: 14px; 
+            text-align: center; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-weight: 700; 
+            font-size: 14px;
+            color: var(--fp-blue);
+            transition: all 0.2s; 
+        }
+
+        .toggle-btn.active { 
+            background: var(--fp-white); 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .input-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--fp-blue); text-transform: uppercase; letter-spacing: 0.5px; }
+        input { 
+            width: 100%; 
+            padding: 16px; 
+            background: var(--fp-white); 
+            border: 1px solid var(--fp-border); 
+            color: var(--fp-text); 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 16px; 
+            font-family: 'Inter', sans-serif;
+        }
+
+        .result-card { 
+            background: var(--fp-white); 
+            border-left: 6px solid var(--fp-red);
+            padding: 35px; 
+            border-radius: 8px; 
+            margin-top: 40px; 
+            text-align: left;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .main-value { font-size: 42px; font-weight: 800; margin: 10px 0; color: var(--fp-blue); letter-spacing: -1px; }
+        .sub-value { font-size: 16px; font-weight: 600; color: var(--fp-red); }
+        .equity-value { font-size: 15px; color: var(--fp-blue); font-weight: 700; margin-top: 5px; }
+
+        .partner-context {
+            margin-top: 25px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid var(--fp-border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: #4a5568;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .inaction-alert {
+            margin-top: 15px;
+            padding: 12px;
+            background: #fff5f5;
+            color: #c53030;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            display: none;
+            border-left: 4px solid #f56565;
+        }
+
+        .cta-link { 
+            display: block; 
+            text-align: center; 
+            margin-top: 40px; 
+            background: var(--fp-blue); 
+            color: var(--fp-white); 
+            text-decoration: none; 
+            font-weight: 700; 
+            padding: 18px; 
+            border-radius: 8px; 
+            transition: background 0.2s; 
+        }
+
+        .cta-link:hover { background: #001f35; }
+
+        .footer {
+            border-top: 1px solid var(--fp-border);
+            padding: 60px 40px;
+            margin-top: 100px;
+            text-align: center;
+            background: var(--fp-white);
+        }
+
+        .footer-address { font-weight: 600; color: var(--fp-blue); margin-bottom: 15px; }
+        
+        @media (max-width: 850px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="#" class="logo">Adoptium</a>
+</div>
+
+<div class="container">
+    
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="focus-tag">The Catalyst</div>
+            <h2>The Commercial Operator for Startups</h2>
+            <ul>
+                <li><strong>Commercial Infrastructure:</strong> Building the "Engine" (CRM, Sales Ops, MEDDIC).</li>
+                <li><strong>Fractional Sales Leadership:</strong> Navigating from prototype to first 10 enterprise contracts.</li>
+                <li><strong>Global Scaling:</strong> Bridging European deep-tech/saas into EMEA/APAC markets.</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="focus-tag">The Accelerator</div>
+            <h2>The Digital Accelerator for Asset Owners</h2>
+            <ul>
+                <li><strong>Technology Selection:</strong> Agnostic integration of Mobile Mapping, Drones, and IoT.</li>
+                <li><strong>Digital Twin Ecosystems:</strong> Turning raw sensor data into high-value 3D models.</li>
+                <li><strong>Deployment Readiness:</strong> Managing regulations, data privacy, and team training.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="calc-wrapper">
+        <h2>Growth & ROI Planner</h2>
+        <p class="subtitle">Data-driven modeling for tech adoption and revenue growth.</p>
+        
+        <div class="toggle-container">
+            <div id="btnStartup" class="toggle-btn active" onclick="switchMode('startup')">Startup (CHF)</div>
+            <div id="btnAsset" class="toggle-btn" onclick="switchMode('asset')">Asset Owner (USD)</div>
+        </div>
+
+        <div class="input-group">
+            <label id="label1">Unit Sale Price (CHF)</label>
+            <input type="number" id="val1" value="45000" oninput="update()">
+        </div>
+
+        <div class="input-group">
+            <label id="label2">Projected 'Lighthouse' Units</label>
+            <input type="number" id="val2" value="10" oninput="update()">
+        </div>
+
+        <div id="timelineGroup" class="input-group" style="display:none;">
+            <label>Implementation Timeline (Months)</label>
+            <input type="number" id="valTimeline" value="6" oninput="update()">
+        </div>
+
+        <div class="input-group">
+            <label id="label3">Success Fee (%)</label>
+            <input type="number" id="val3" value="45" oninput="update()">
+        </div>
+
+        <div class="result-card">
+            <div id="resultTitle" style="font-weight:700; font-size:14px; color:#718096; text-transform:uppercase;">New Revenue Generated</div>
+            <div class="main-value" id="totalDisplay">0</div>
+            <div class="sub-value" id="subDisplay">Total Success Fee: 0</div>
+            <div id="equityDisplay" class="equity-value">+ 1.5% Equity Stake Option</div>
+            <div id="inactionBox" class="inaction-alert"></div>
+        </div>
+
+        <div id="contextBox" class="partner-context">
+            </div>
+        
+        <a href="mailto:mirakhmad.aliakbarov@icloud.com?subject=Adoptium%20Request%20-%20Strategic%20Roadmap" class="cta-link">Request Strategic Roadmap</a>
+    </div>
+</div>
+
+<div class="footer">
+    <p class="footer-address">Avenue de Miremont 13, 1206 GE, Geneva</p>
+    <p>© 2026 Adoptium. All rights reserved.</p>
+    <div style="margin-top:20px;">
+        <a href="https://www.linkedin.com/in/mirakhmadaliakbarov/" target="_blank" style="color:var(--fp-blue); font-weight:700; text-decoration:none;">LinkedIn Profile</a>
+    </div>
+</div>
+
+<script>
+    let mode = 'startup';
+
+    function switchMode(newMode) {
+        mode = newMode;
+        document.getElementById('btnStartup').classList.toggle('active', mode === 'startup');
+        document.getElementById('btnAsset').classList.toggle('active', mode === 'asset');
+        
+        if(mode === 'startup') {
+            document.getElementById('label1').innerText = "Unit Sale Price (CHF)";
+            document.getElementById('label2').innerText = "Projected 'Lighthouse' Units";
+            document.getElementById('val3').value = 45;
+            document.getElementById('timelineGroup').style.display = "none";
+            document.getElementById('equityDisplay').style.display = "block";
+            document.getElementById('inactionBox').style.display = "none";
+            document.getElementById('resultTitle').innerText = "New Revenue Generated";
+        } else {
+            document.getElementById('label1').innerText = "Total Project Value (USD)";
+            document.getElementById('label2').innerText = "Target Efficiency Gain (%)";
+            document.getElementById('val3').value = 25;
+            document.getElementById('timelineGroup').style.display = "block";
+            document.getElementById('equityDisplay').style.display = "none";
+            document.getElementById('inactionBox').style.display = "block";
+            document.getElementById('resultTitle').innerText = "Total Value Realized";
+        }
+        update();
+    }
+
+    function update() {
+        const v1 = parseFloat(document.getElementById('val1').value) || 0;
+        const v2 = parseFloat(document.getElementById('val2').value) || 0;
+        const v3 = parseFloat(document.getElementById('val3').value) || 0;
+        const months = parseFloat(document.getElementById('valTimeline').value) || 1;
+        
+        if(mode === 'startup') {
+            const revenue = v1 * v2;
+            const fee = revenue * (v3 / 100);
+            document.getElementById('totalDisplay').innerText = "CHF " + revenue.toLocaleString();
+            document.getElementById('subDisplay').innerText = "Partner Success Fee: CHF " + fee.toLocaleString();
+            document.getElementById('contextBox').innerText = "* This model assumes Adoptium is pulling the startup through the 'Valley of Death' by securing critical commercial customers and building a repeatable commercial engine.";
+        } else {
+            const totalValue = v1 * (v2 / 100);
+            const fee = totalValue * (v3 / 100);
+            const monthlyValue = totalValue / months;
+            document.getElementById('totalDisplay').innerText = "USD " + totalValue.toLocaleString();
+            document.getElementById('subDisplay').innerText = "Transformation Success Fee: USD " + fee.toLocaleString();
+            document.getElementById('inactionBox').innerText = "URGENCY: Every month of delay results in USD " + Math.round(monthlyValue).toLocaleString() + " of unrealized efficiency.";
+            document.getElementById('contextBox').innerText = "* This model assumes Adoptium is accelerating digital adoption by eliminating the learning curve, handling complex integration, and ensuring operational readiness for the asset owner.";
+        }
+    }
+    update();
+</script>
+
+</body>
+</html>
